@@ -28,6 +28,12 @@ If a molecule has 1 or less violations, it is **DRUG-LIKE**.
 | Paracetamol | ✅ Drug-Like (0 Violations) |
 | Caffeine | ✅ Drug-Like (0 Violations) |
 
+## Found Drugs That FAIL!
+| Drug | Result |
+| --- | --- |
+| Cyclosporine | ❌ NOT Drug-Like (3 Violations) - Too Big, Must be Injection |
+| Paclitaxel | ❌ NOT Drug-Like (4 Violations) - Too Big, Given by IV for Cancer |
+
 ## How to Run
 1. Open Google Colab
 2. Install RDKit: `!pip install rdkit`
