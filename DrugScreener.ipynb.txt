@@ -1,0 +1,109 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "source": [
+        "!pip install rdkit -q\n",
+        "from rdkit import Chem\n",
+        "from rdkit.Chem import Descriptors, rdMolDescriptors\n",
+        "\n",
+        "def screen_drug(name, smiles):\n",
+        "    mol = Chem.MolFromSmiles(smiles)\n",
+        "    if mol is None:\n",
+        "        print(f\"❌ Could not parse SMILES for {name}\")\n",
+        "        return\n",
+        "\n",
+        "    mw = Descriptors.MolWt(mol)\n",
+        "    logp = Descriptors.MolLogP(mol)\n",
+        "    hbd = rdMolDescriptors.CalcNumHBD(mol)\n",
+        "    hba = rdMolDescriptors.CalcNumHBA(mol)\n",
+        "    tpsa = rdMolDescriptors.CalcTPSA(mol)\n",
+        "    rot = rdMolDescriptors.CalcNumRotatableBonds(mol)\n",
+        "\n",
+        "    violations = 0\n",
+        "    if mw >= 500: violations += 1\n",
+        "    if logp >= 5: violations += 1\n",
+        "    if hbd >= 5: violations += 1\n",
+        "    if hba >= 10: violations += 1\n",
+        "    if tpsa >= 140: violations += 1\n",
+        "    if rot >= 10: violations += 1\n",
+        "\n",
+        "    print(f\"\\n--- {name} ---\")\n",
+        "    print(f\"MW: {mw:.1f} | LogP: {logp:.2f} | HBD: {hbd} | HBA: {hba} | TPSA: {tpsa:.1f} | Rot: {rot}\")\n",
+        "    if violations <= 1:\n",
+        "        print(f\"✅ {name} is DRUG-LIKE! Violations: {violations}\")\n",
+        "    else:\n",
+        "        print(f\"❌ {name} is NOT DRUG-LIKE! Violations: {violations}\")\n",
+        "\n",
+        "# GOOD DRUGS\n",
+        "screen_drug(\"Aspirin\", \"CC(=O)OC1=CC=CC=C1C(=O)O\")\n",
+        "screen_drug(\"Paracetamol\", \"CC(=O)NC1=CC=C(O)C=C1\")\n",
+        "\n",
+        "# BAD DRUGS - Let's see who FAILS!\n",
+        "screen_drug(\"Cyclosporine\", \"CC[C@H]1C(=O)N(CC)C(=O)N(C)C(=O)C(C)C(C)C(=O)N(C)C(=O)C(C)C(=O)N(C)C(=O)C(C)C(C)CC(C)C(=O)N(C)C(=O)NC(=O)N(C)C(=O)C(C)C(=O)N(C)C(=O)C(C)C(=O)N1C\")\n",
+        "screen_drug(\"Insulin - Big Peptide\", \"CC(C)CC(NC(=O)C(N)CC(C)C)C(=O)NC(C)C(=O)O\")\n",
+        "screen_drug(\"Paclitaxel (Cancer Drug)\", \"CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 0
+        },
+        "id": "i10mP3DaV2cl",
+        "outputId": "33a280d3-6e5c-419a-9733-c4a5caf396e0"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Aspirin ---\n",
+            "MW: 180.2 | LogP: 1.31 | HBD: 1 | HBA: 3 | TPSA: 63.6 | Rot: 2\n",
+            "✅ Aspirin is DRUG-LIKE! Violations: 0\n",
+            "\n",
+            "--- Paracetamol ---\n",
+            "MW: 151.2 | LogP: 1.35 | HBD: 2 | HBA: 2 | TPSA: 49.3 | Rot: 1\n",
+            "✅ Paracetamol is DRUG-LIKE! Violations: 0\n",
+            "\n",
+            "--- Cyclosporine ---\n",
+            "MW: 934.1 | LogP: 0.84 | HBD: 1 | HBA: 14 | TPSA: 276.9 | Rot: 2\n",
+            "❌ Cyclosporine is NOT DRUG-LIKE! Violations: 3\n",
+            "\n",
+            "--- Insulin - Big Peptide ---\n",
+            "MW: 315.4 | LogP: 0.48 | HBD: 4 | HBA: 4 | TPSA: 121.5 | Rot: 9\n",
+            "✅ Insulin - Big Peptide is DRUG-LIKE! Violations: 0\n",
+            "\n",
+            "--- Paclitaxel (Cancer Drug) ---\n",
+            "MW: 853.9 | LogP: 3.74 | HBD: 4 | HBA: 14 | TPSA: 221.3 | Rot: 10\n",
+            "❌ Paclitaxel (Cancer Drug) is NOT DRUG-LIKE! Violations: 4\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "qd7hTKA6VzAD"
+      },
+      "outputs": [],
+      "source": []
+    }
+  ]
+}
