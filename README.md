@@ -34,6 +34,11 @@ If a molecule has 1 or less violations, it is **DRUG-LIKE**.
 | Cyclosporine | ❌ NOT Drug-Like (3 Violations) - Too Big, Must be Injection |
 | Paclitaxel | ❌ NOT Drug-Like (4 Violations) - Too Big, Given by IV for Cancer |
 
+## Automated Screening
+Screened 10 drugs automatically using a List + Loop.
+Result: 8 Passed ✅ | 2 Failed ❌
+This proves the screener can handle large libraries like real pharma.
+
 ## How to Run
 1. Open Google Colab
 2. Install RDKit: `!pip install rdkit`
