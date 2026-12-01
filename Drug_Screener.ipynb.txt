@@ -1,0 +1,139 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "metadata": {
+        "id": "mvm5f8PqQE_Y",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 0
+        },
+        "outputId": "2bde3c67-a014-498c-81ee-d276bf16838f"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Collecting rdkit\n",
+            "  Downloading rdkit-2026.9.3-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (3.9 kB)\n",
+            "Requirement already satisfied: numpy in /usr/local/lib/python3.13/dist-packages (from rdkit) (2.4.6)\n",
+            "Requirement already satisfied: Pillow in /usr/local/lib/python3.13/dist-packages (from rdkit) (11.3.0)\n",
+            "Downloading rdkit-2026.9.3-cp313-cp313-manylinux_2_28_x86_64.whl (29.7 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m29.7/29.7 MB\u001b[0m \u001b[31m57.5 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hInstalling collected packages: rdkit\n",
+            "Successfully installed rdkit-2026.9.3\n"
+          ]
+        }
+      ],
+      "source": [
+        "!pip install rdkit"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from rdkit import Chem\n",
+        "from rdkit.Chem import Descriptors\n",
+        "\n",
+        "def check_drug(name, smiles):\n",
+        "    mol = Chem.MolFromSmiles(smiles)\n",
+        "    print(f\"\\n--- {name} ---\")\n",
+        "\n",
+        "    mw = Descriptors.MolWt(mol)\n",
+        "    logp = Descriptors.MolLogP(mol)\n",
+        "    hbd = Descriptors.NumHAcceptors(mol)\n",
+        "    hba = Descriptors.NumHDonors(mol)\n",
+        "    tpsa = Descriptors.TPSA(mol)\n",
+        "    rot = Descriptors.NumRotatableBonds(mol)\n",
+        "\n",
+        "    print(f\"MW: {mw:.1f} - Pass? {mw < 500}\")\n",
+        "    print(f\"LogP: {logp:.2f} - Pass? {logp < 5}\")\n",
+        "    print(f\"H-Bond Donors: {hba} - Pass? {hba < 5}\")\n",
+        "    print(f\"H-Bond Acceptors: {hbd} - Pass? {hbd < 10}\")\n",
+        "    print(f\"TPSA: {tpsa:.1f} - Pass? {tpsa < 140}\")\n",
+        "    print(f\"Rotatable Bonds: {rot} - Pass? {rot < 10}\")\n",
+        "\n",
+        "    violations = sum([mw>=500, logp>=5, hba>=5, hbd>=10, tpsa>=140, rot>=10])\n",
+        "\n",
+        "    if violations <= 1:\n",
+        "        print(f\"✅ {name} is DRUG-LIKE! Violations: {violations}\")\n",
+        "    else:\n",
+        "        print(f\"❌ {name} is NOT Drug-Like. Violations: {violations}\")\n",
+        "\n",
+        "check_drug(\"Ethanol\", \"CCO\")\n",
+        "check_drug(\"Aspirin\", \"CC(=O)OC1=CC=CC=C1C(=O)O\")\n",
+        "check_drug(\"Paracetamol\", \"CC(=O)NC1=CC=C(C=C1)O\")\n",
+        "check_drug(\"Caffeine\", \"CN1C=NC2=C1C(=O)N(C(=O)N2C)C\")"
+      ],
+      "metadata": {
+        "id": "TBUAXFcgQF8T",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 0
+        },
+        "outputId": "6a3f77cc-87c0-40f4-d6fd-04e6444cdbad"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Ethanol ---\n",
+            "MW: 46.1 - Pass? True\n",
+            "LogP: -0.00 - Pass? True\n",
+            "H-Bond Donors: 1 - Pass? True\n",
+            "H-Bond Acceptors: 1 - Pass? True\n",
+            "TPSA: 20.2 - Pass? True\n",
+            "Rotatable Bonds: 0 - Pass? True\n",
+            "✅ Ethanol is DRUG-LIKE! Violations: 0\n",
+            "\n",
+            "--- Aspirin ---\n",
+            "MW: 180.2 - Pass? True\n",
+            "LogP: 1.31 - Pass? True\n",
+            "H-Bond Donors: 1 - Pass? True\n",
+            "H-Bond Acceptors: 3 - Pass? True\n",
+            "TPSA: 63.6 - Pass? True\n",
+            "Rotatable Bonds: 2 - Pass? True\n",
+            "✅ Aspirin is DRUG-LIKE! Violations: 0\n",
+            "\n",
+            "--- Paracetamol ---\n",
+            "MW: 151.2 - Pass? True\n",
+            "LogP: 1.35 - Pass? True\n",
+            "H-Bond Donors: 2 - Pass? True\n",
+            "H-Bond Acceptors: 2 - Pass? True\n",
+            "TPSA: 49.3 - Pass? True\n",
+            "Rotatable Bonds: 1 - Pass? True\n",
+            "✅ Paracetamol is DRUG-LIKE! Violations: 0\n",
+            "\n",
+            "--- Caffeine ---\n",
+            "MW: 194.2 - Pass? True\n",
+            "LogP: -1.03 - Pass? True\n",
+            "H-Bond Donors: 0 - Pass? True\n",
+            "H-Bond Acceptors: 3 - Pass? True\n",
+            "TPSA: 61.8 - Pass? True\n",
+            "Rotatable Bonds: 0 - Pass? True\n",
+            "✅ Caffeine is DRUG-LIKE! Violations: 0\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
