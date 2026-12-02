@@ -17,8 +17,7 @@ choice = st.selectbox("Try an Example Drug:", ["-- Choose --"] + list(examples.k
 if choice != "-- Choose --":
     smiles_input = examples[choice]
     
-smiles_input = st.text_area("Enter SMILES (one per line)", "CC(=O)OC1=CC=CC=C1C(=O)O\nCC(=O)NC1=CC=C(C=C1)O")
-
+smiles_input = st.text_area("Enter SMILES (one per line)", value=examples.get(choice, "") if choice != "-- Choose --" else "")
 if st.button("Screen Molecules"):
     lines = [s.strip() for s in smiles_input.split("\n") if s.strip()]
     results = []
