@@ -3,7 +3,7 @@ import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import Descriptors, Lipinski
 
-st.title("💊 Drug Screener - MSc Chemistry Project")
+st.title("FSKP Drug Screener ")
 st.write("Enter SMILES, check if it's Drug-Like (Lipinski's Rule)")
 
 smiles_input = st.text_area("Enter SMILES (one per line)", "CC(=O)OC1=CC=CC=C1C(=O)O\nCC(=O)NC1=CC=C(C=C1)O")
