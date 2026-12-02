@@ -5,7 +5,18 @@ from rdkit.Chem import Descriptors, Lipinski
 
 st.title("FSKP Drug Screener ")
 st.write("Enter SMILES, check if it's Drug-Like (Lipinski's Rule)")
-
+# Example drugs
+examples = {
+    "Paracetamol (Fever)": "CC(=O)Nc1ccc(O)cc1",
+    "Aspirin (Pain)": "CC(=O)Oc1ccccc1C(=O)O",
+    "Caffeine (Energy)": "Cn1cnc2c1c(=O)n(C)c(=O)n2C",
+    "Vitamin C": "OCC(O)C1OC(=O)C(O)=C1O",
+    "Metformin (Diabetes)": "CN(C)C(=N)N=C(N)N"
+}
+choice = st.selectbox("Try an Example Drug:", ["-- Choose --"] + list(examples.keys()))
+if choice != "-- Choose --":
+    smiles_input = examples[choice]
+    
 smiles_input = st.text_area("Enter SMILES (one per line)", "CC(=O)OC1=CC=CC=C1C(=O)O\nCC(=O)NC1=CC=C(C=C1)O")
 
 if st.button("Screen Molecules"):
