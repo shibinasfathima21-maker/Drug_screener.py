@@ -6,7 +6,7 @@ from rdkit.Chem import Descriptors, Lipinski
 st.title("FSKP Drug Screener ")
 st.markdown("**By SHIBINAS**")
 st.markdown("Enter a SMILES and check if your molecule can become a drug!")
-st.write("Enter SMILES, check if it's Drug-Like (Lipinski's Rule)")
+
 # Example drugs
 examples = {
     "Paracetamol (Fever)": "CC(=O)Nc1ccc(O)cc1",
