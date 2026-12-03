@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 from rdkit import Chem
+from rdkit.Chem import Descriptors, Draw, Crippen
+from rdkit.Chem.Draw import rdMolDraw2D
 from rdkit.Chem import Descriptors, Lipinski
 
 st.title(" Drug Screener ")
