@@ -3,7 +3,7 @@ import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import Descriptors, Lipinski
 
-st.title("FSKP Drug Screener ")
+st.title(" Drug Screener ")
 st.markdown("**By SHIBINAS**")
 st.markdown("Enter a SMILES and check if your molecule can become a drug!")
 
