@@ -27,6 +27,35 @@ search_library = {
     "CH3 - 2,4,8-Trimethyl Adamantane (My Thesis)": "CC12CC3(C)CC(C1)CC(C3)(C)C2",
 }
 
+MOLECULE_DB = {
+    # --- Your Thesis Molecules ---
+    "f3": "FC12CC3(F)CC(C1)(F)CC(C3)C2",
+    "cl3": "ClC12CC3(Cl)CC(C1)(Cl)CC(C3)C2",
+    "br3": "BrC12CC3(Br)CC(C1)(Br)CC(C3)C2",
+    "i3": "IC12CC3(I)CC(C1)(I)CC(C3)C2",
+    "ch3": "CC12CC3(C)CC(C1)(C)CC(C3)C2",
+    "adamantane": "C1C2CC3CC1CC(C2)C3",
+
+    # --- Adamantane Drugs ---
+    "amantadine": "NC12CC3CC(C1)CC(C3)C2",
+    "memantine": "CC1(C)CC2CC(C)(C1)CC(C2)(C)N",
+    "rimantadine": "CC(N)C12CC3CC(C1)CC(C3)C2",
+
+    # --- Common Drugs ---
+    "paracetamol": "CC(=O)Nc1ccc(O)cc1",
+    "aspirin": "CC(=O)Oc1ccccc1C(=O)O",
+    "ibuprofen": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "caffeine": "Cn1cnc2c1c(=O)n(C)c(=O)n2C",
+    "ethanol": "CCO",
+    "methanol": "CO",
+    "glucose": "OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+    "vitamin c": "OC[C@H](O)[C@H]1OC(=O)C(O)=C1O",
+    "ascorbic acid": "OC[C@H](O)[C@H]1OC(=O)C(O)=C1O",
+    "morphine": "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5",
+    "penicillin": "CC1(C)[C@@H]2[C@@H](NC(=O)[C@H]2S1)C(=O)O",
+    "benzene": "c1ccccc1",
+    "toluene": "Cc1ccccc1",
+}
 if search:
     st.subheader(f"Results for '{search}':")
     found = False
